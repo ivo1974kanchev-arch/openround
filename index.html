@@ -1,0 +1,377 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>OpenRound — Hire engineers the way they actually work.</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    * { font-family: 'Inter', sans-serif; }
+
+    body {
+      background: linear-gradient(135deg, #0a0a0f 0%, #0f0f1a 40%, #111827 100%);
+      min-height: 100vh;
+      color: #e2e8f0;
+    }
+
+    .gradient-text {
+      background: linear-gradient(135deg, #818cf8 0%, #6366f1 40%, #a78bfa 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    .gradient-text-white {
+      background: linear-gradient(135deg, #ffffff 0%, #c7d2fe 60%, #818cf8 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    .glass-card {
+      background: rgba(255, 255, 255, 0.03);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+    }
+
+    .glass-nav {
+      background: rgba(10, 10, 15, 0.8);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+      backdrop-filter: blur(24px);
+      -webkit-backdrop-filter: blur(24px);
+    }
+
+    .glow-button {
+      background: linear-gradient(135deg, #6366f1, #818cf8);
+      box-shadow: 0 0 30px rgba(99, 102, 241, 0.35), 0 4px 15px rgba(0,0,0,0.3);
+      transition: all 0.3s ease;
+    }
+
+    .glow-button:hover {
+      box-shadow: 0 0 50px rgba(99, 102, 241, 0.6), 0 6px 25px rgba(0,0,0,0.4);
+      transform: translateY(-1px);
+    }
+
+    .hero-pattern {
+      background-image:
+        radial-gradient(circle at 1px 1px, rgba(99,102,241,0.15) 1px, transparent 0);
+      background-size: 32px 32px;
+    }
+
+    .fade-in {
+      opacity: 0;
+      transform: translateY(24px);
+      transition: opacity 0.7s ease, transform 0.7s ease;
+    }
+
+    .fade-in.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .fade-delay-1 { transition-delay: 0.1s; }
+    .fade-delay-2 { transition-delay: 0.2s; }
+    .fade-delay-3 { transition-delay: 0.3s; }
+
+    .pricing-highlight {
+      background: linear-gradient(135deg, rgba(99,102,241,0.15) 0%, rgba(129,140,248,0.08) 100%);
+      border: 1px solid rgba(99, 102, 241, 0.4);
+    }
+
+    .pricing-card {
+      background: rgba(255, 255, 255, 0.03);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      transition: all 0.3s ease;
+    }
+
+    .pricing-card:hover {
+      border-color: rgba(99, 102, 241, 0.3);
+      transform: translateY(-4px);
+    }
+
+    .accent-line {
+      width: 40px;
+      height: 3px;
+      background: linear-gradient(90deg, #6366f1, #a78bfa);
+      border-radius: 2px;
+    }
+
+    .faq-answer {
+      max-height: 0;
+      overflow: hidden;
+      transition: max-height 0.4s ease, padding 0.3s ease;
+    }
+
+    .faq-answer.open {
+      max-height: 300px;
+    }
+
+    .faq-icon {
+      transition: transform 0.3s ease;
+    }
+
+    .faq-item.open .faq-icon {
+      transform: rotate(45deg);
+    }
+
+    .logo-pill {
+      background: rgba(255,255,255,0.04);
+      border: 1px solid rgba(255,255,255,0.07);
+    }
+
+    .before-col {
+      background: rgba(239, 68, 68, 0.04);
+      border: 1px solid rgba(239, 68, 68, 0.12);
+    }
+
+    .after-col {
+      background: rgba(99, 102, 241, 0.06);
+      border: 1px solid rgba(99, 102, 241, 0.2);
+    }
+
+    .tag-badge {
+      background: rgba(99, 102, 241, 0.15);
+      border: 1px solid rgba(99, 102, 241, 0.3);
+      color: #a5b4fc;
+    }
+
+    .noise-overlay {
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.03'/%3E%3C/svg%3E");
+    }
+
+    input[type="email"] {
+      background: rgba(255,255,255,0.06);
+      border: 1px solid rgba(255,255,255,0.12);
+      color: #e2e8f0;
+      outline: none;
+      transition: all 0.3s ease;
+    }
+    input[type="email"]:focus {
+      border-color: rgba(99, 102, 241, 0.6);
+      background: rgba(99, 102, 241, 0.06);
+      box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.1);
+    }
+    input[type="email"]::placeholder { color: rgba(148,163,184,0.6); }
+
+    .check-icon { color: #818cf8; }
+
+    .testimonial-card {
+      background: rgba(255,255,255,0.03);
+      border: 1px solid rgba(255,255,255,0.08);
+      position: relative;
+      overflow: hidden;
+    }
+    .testimonial-card::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 0; right: 0;
+      height: 1px;
+      background: linear-gradient(90deg, transparent, rgba(99,102,241,0.6), transparent);
+    }
+
+    ::-webkit-scrollbar { width: 6px; }
+    ::-webkit-scrollbar-track { background: #0a0a0f; }
+    ::-webkit-scrollbar-thumb { background: rgba(99,102,241,0.4); border-radius: 3px; }
+  </style>
+</head>
+<body>
+
+<!-- ============================================================
+     NAV
+============================================================ -->
+<nav class="glass-nav fixed top-0 left-0 right-0 z-50">
+  <div class="max-w-6xl mx-auto px-6 py-4 flex items-center justify-between">
+    <!-- Logo -->
+    <div class="flex items-center gap-2">
+      <div class="w-8 h-8 rounded-lg glow-button flex items-center justify-center">
+        <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
+          <circle cx="4" cy="4" r="2.5" fill="white" opacity="0.9"/>
+          <circle cx="12" cy="4" r="2.5" fill="white" opacity="0.6"/>
+          <circle cx="4" cy="12" r="2.5" fill="white" opacity="0.6"/>
+          <circle cx="12" cy="12" r="2.5" fill="white" opacity="0.9"/>
+          <line x1="4" y1="4" x2="12" y2="12" stroke="white" stroke-width="1" opacity="0.4"/>
+          <line x1="12" y1="4" x2="4" y2="12" stroke="white" stroke-width="1" opacity="0.4"/>
+        </svg>
+      </div>
+      <span class="text-white font-700 text-lg tracking-tight" style="font-weight:700;">openround</span>
+    </div>
+
+    <!-- Links + CTA -->
+    <div class="hidden md:flex items-center gap-8">
+      <a href="#features" class="text-slate-400 hover:text-white text-sm font-medium transition-colors duration-200">Features</a>
+      <a href="#pricing" class="text-slate-400 hover:text-white text-sm font-medium transition-colors duration-200">Pricing</a>
+      <a href="#faq" class="text-slate-400 hover:text-white text-sm font-medium transition-colors duration-200">FAQ</a>
+      <a href="#waitlist" class="glow-button text-white text-sm font-semibold px-5 py-2.5 rounded-lg">
+        Join Waitlist
+      </a>
+    </div>
+
+    <!-- Mobile CTA -->
+    <a href="#waitlist" class="md:hidden glow-button text-white text-sm font-semibold px-4 py-2 rounded-lg">
+      Join Waitlist
+    </a>
+  </div>
+</nav>
+
+
+<!-- ============================================================
+     HERO
+============================================================ -->
+<section class="relative min-h-screen flex flex-col items-center justify-center px-6 pt-24 pb-20 overflow-hidden">
+
+  <!-- Background glow blobs -->
+  <div class="absolute top-1/4 left-1/4 w-96 h-96 bg-indigo-600 opacity-8 rounded-full blur-3xl pointer-events-none" style="opacity:0.08;"></div>
+  <div class="absolute bottom-1/3 right-1/4 w-80 h-80 bg-violet-600 opacity-6 rounded-full blur-3xl pointer-events-none" style="opacity:0.06;"></div>
+
+  <div class="max-w-5xl mx-auto text-center relative z-10">
+
+    <!-- Pill badge -->
+    <div class="inline-flex items-center gap-2 tag-badge rounded-full px-4 py-1.5 text-xs font-semibold mb-8 fade-in">
+      <span class="w-1.5 h-1.5 bg-indigo-400 rounded-full animate-pulse"></span>
+      Now accepting early access applications
+    </div>
+
+    <!-- Headline -->
+    <h1 class="text-5xl md:text-7xl font-black leading-none tracking-tight mb-6 fade-in fade-delay-1">
+      <span class="gradient-text-white">Technical assessments</span><br/>
+      <span class="gradient-text">built for the AI era</span><br/>
+      <span class="gradient-text-white" style="font-size:0.85em;">— not despite it.</span>
+    </h1>
+
+    <!-- Subheadline -->
+    <p class="text-slate-400 text-lg md:text-xl font-light leading-relaxed max-w-2xl mx-auto mb-10 fade-in fade-delay-2">
+      OpenRound lets candidates use Copilot, ChatGPT, and every tool they use on the job. You evaluate what actually matters: <strong class="text-slate-300 font-medium">how they think, architect, and deliver real work.</strong>
+    </p>
+
+    <!-- CTAs -->
+    <div class="flex flex-col sm:flex-row items-center justify-center gap-4 mb-14 fade-in fade-delay-3">
+      <a href="#waitlist" class="glow-button text-white font-semibold px-8 py-4 rounded-xl text-base w-full sm:w-auto">
+        Request Early Access →
+      </a>
+      <a href="#features" class="flex items-center gap-2 text-slate-400 hover:text-white font-medium text-base transition-colors duration-200 group">
+        <span class="w-10 h-10 rounded-full border border-white/10 flex items-center justify-center group-hover:border-indigo-500/50 transition-colors">
+          ▶
+        </span>
+        See how it works
+      </a>
+    </div>
+
+    <!-- Social proof -->
+    <p class="text-slate-500 text-sm mb-12 fade-in">Join <span class="text-indigo-400 font-semibold">340+</span> engineering leaders on the waitlist</p>
+
+    <!-- Hero mockup -->
+    <div class="glass-card rounded-2xl p-2 fade-in max-w-4xl mx-auto" style="box-shadow: 0 0 80px rgba(99,102,241,0.12), 0 40px 80px rgba(0,0,0,0.5);">
+      <div class="rounded-xl overflow-hidden hero-pattern bg-slate-900/50" style="min-height: 380px;">
+        <!-- Fake browser chrome -->
+        <div class="flex items-center gap-1.5 px-4 py-3 border-b border-white/5 bg-black/20">
+          <div class="w-3 h-3 rounded-full bg-red-500/60"></div>
+          <div class="w-3 h-3 rounded-full bg-yellow-500/60"></div>
+          <div class="w-3 h-3 rounded-full bg-green-500/60"></div>
+          <div class="flex-1 mx-4">
+            <div class="bg-white/5 rounded-md px-3 py-1 text-xs text-slate-500 text-center max-w-sm mx-auto">app.openround.io/assessment/sr-backend-eng</div>
+          </div>
+        </div>
+
+        <!-- Mock UI content -->
+        <div class="p-6 grid grid-cols-1 md:grid-cols-3 gap-4" style="min-height:340px;">
+          <!-- Left: task panel -->
+          <div class="md:col-span-1 space-y-3">
+            <div class="glass-card rounded-lg p-4">
+              <div class="text-xs text-indigo-400 font-semibold mb-2 uppercase tracking-wider">Assessment</div>
+              <div class="text-white text-sm font-semibold mb-1">Debug & Extend Auth Service</div>
+              <div class="text-slate-500 text-xs leading-relaxed">Fix the broken JWT refresh flow and add OAuth2 provider support.</div>
+            </div>
+            <div class="glass-card rounded-lg p-3">
+              <div class="flex items-center justify-between mb-2">
+                <span class="text-xs text-slate-400 font-medium">AI Tools Used</span>
+                <span class="text-xs text-green-400">✓ Permitted</span>
+              </div>
+              <div class="space-y-1.5">
+                <div class="flex items-center gap-2 text-xs text-slate-400"><span class="text-indigo-400">●</span> GitHub Copilot</div>
+                <div class="flex items-center gap-2 text-xs text-slate-400"><span class="text-violet-400">●</span> ChatGPT-4o</div>
+              </div>
+            </div>
+            <div class="glass-card rounded-lg p-3">
+              <div class="text-xs text-slate-400 font-medium mb-2">Time Elapsed</div>
+              <div class="text-white font-mono text-lg">01:24:37</div>
+            </div>
+          </div>
+
+          <!-- Right: code panel -->
+          <div class="md:col-span-2 glass-card rounded-lg overflow-hidden">
+            <div class="flex items-center gap-3 px-4 py-2 border-b border-white/5 bg-black/20">
+              <span class="text-xs text-slate-500">auth/</span><span class="text-xs text-white">token_service.py</span>
+              <span class="ml-auto text-xs text-yellow-400/80">● Modified</span>
+            </div>
+            <div class="p-4 font-mono text-xs leading-relaxed text-left overflow-hidden">
+              <div class="text-slate-500">1  <span class="text-violet-400">def</span> <span class="text-blue-400">refresh_token</span><span class="text-slate-300">(self, token: str):</span></div>
+              <div class="text-slate-500">2    <span class="text-slate-400"># BUG: not checking token expiry before reissue</span></div>
+              <div class="text-slate-500">3    <span class="text-green-400">payload</span> <span class="text-white">=</span> <span class="text-blue-400">jwt.decode</span><span class="text-white">(token, self.secret)</span></div>
+              <div class="bg-indigo-500/10 border-l-2 border-indigo-500 pl-2 -ml-2 rounded-sm">
+                <span class="text-slate-400">4    </span><span class="text-green-400">if</span> <span class="text-white">payload[</span><span class="text-yellow-400">'exp'</span><span class="text-white">]</span> <span class="text-slate-300">&lt;</span> <span class="text-blue-400">time.time</span><span class="text-white">():</span>
+              </div>
+              <div class="bg-indigo-500/10 border-l-2 border-indigo-500 pl-2 -ml-2 rounded-sm">
+                <span class="text-slate-400">5      </span><span class="text-green-400">raise</span> <span class="text-white">TokenExpiredError(</span><span class="text-yellow-400">"Refresh window closed"</span><span class="text-white">)</span>
+              </div>
+              <div class="text-slate-500">6    <span class="text-green-400">return</span> <span class="text-white">self._issue_new_token(payload)</span></div>
+              <div class="text-slate-500 mt-2">8  <span class="text-slate-600"># ✦ Copilot suggestion accepted at 01:12:04</span></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<!-- ============================================================
+     PROBLEM — Old Way vs Our Way
+============================================================ -->
+<section class="py-24 px-6">
+  <div class="max-w-5xl mx-auto">
+
+    <div class="text-center mb-16 fade-in">
+      <div class="accent-line mx-auto mb-5"></div>
+      <h2 class="text-3xl md:text-4xl font-bold text-white mb-4 tracking-tight">The AI cheating arms race is <span class="gradient-text">unwinnable.</span></h2>
+      <p class="text-slate-400 text-lg max-w-2xl mx-auto leading-relaxed">Legacy assessments test the wrong thing. The fix isn't detection — it's asking candidates to do real work with real tools and evaluating their <em>judgment.</em></p>
+    </div>
+
+    <div class="grid md:grid-cols-2 gap-6">
+      <!-- Before -->
+      <div class="before-col rounded-2xl p-8 fade-in">
+        <div class="flex items-center gap-3 mb-6">
+          <div class="w-8 h-8 rounded-lg bg-red-500/10 border border-red-500/20 flex items-center justify-center text-lg">✗</div>
+          <span class="text-red-400 font-semibold text-sm uppercase tracking-widest">The Old Way</span>
+        </div>
+        <ul class="space-y-4">
+          <li class="flex gap-3">
+            <span class="text-red-400 mt-0.5 shrink-0">✗</span>
+            <div>
+              <div class="text-white font-medium text-sm mb-0.5">LeetCode-style algorithm puzzles</div>
+              <div class="text-slate-500 text-sm">Tests memorization of patterns, not engineering ability</div>
+            </div>
+          </li>
+          <li class="flex gap-3">
+            <span class="text-red-400 mt-0.5 shrink-0">✗</span>
+            <div>
+              <div class="text-white font-medium text-sm mb-0.5">AI detection tools</div>
+              <div class="text-slate-500 text-sm">An arms race you can't win — and legally risky to enforce</div>
+            </div>
+          </li>
+          <li class="flex gap-3">
+            <span class="text-red-400 mt-0.5 shrink-0">✗</span>
+            <div>
+              <div class="text-white font-medium text-sm mb-0.5">Tool restrictions ("no IDE, no Google")</div>
+              <div class="text-slate-500 text-sm">Creates an artificial environment no engineer works in</div>
+            </div>
+          </li>
+          <li class="flex gap-3">
+            <span class="text-red-400 mt-0.5 shrink-0">✗</span>
+            <div>
+              <div class="text-white font-medium text-sm mb-0.5">Subjective, inconsistent reviews</div>
+              <div class="text-slate-500 text-sm">Interviewers grade on gut feeling, creating bias and noise</div>
+            </div>
